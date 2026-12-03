@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug-Free Chainsaw</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            ⚙️ Bug-Free<br>Chainsaw
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <button class="nav-btn active" data-page="dashboard">🏠 Dashboard</button>
+        <button class="nav-btn" data-page="bugs">🐛 Bug Tracker</button>
+        <button class="nav-btn" data-page="playground">💻 Playground</button>
+        <button class="nav-btn" data-page="learning">📚 Learning Hub</button>
+        <button class="nav-btn" data-page="reports">📊 Reports</button>
+        <button class="nav-btn" data-page="settings">⚙️ Settings</button>
+
+        <div class="sidebar-footer">
+            Build Smart. Code Clean.
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuBtn" class="menu-toggle">☰</button>
+            <input type="search" id="globalSearch"
+                   placeholder="Search bugs...">
+            <button id="themeBtn" class="theme-btn">🌙</button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+            <h1>Welcome, Developer! 👋</h1>
+            <p class="subtitle">Build Smart. Code Clean. Fix Bugs.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>📁 Projects</span>
+                    <h2>05</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>🐛 Total Bugs</span>
+                    <h2 id="totalBugs">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>✅ Fixed Bugs</span>
+                    <h2 id="fixedBugs">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>⏳ Open Bugs</span>
+                    <h2 id="openBugs">0</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Recent Bug Reports</h2>
+                <div id="recentBugs"></div>
+            </div>
+
+            <button class="primary-btn" data-go="bugs">
+                + Report a Bug
+            </button>
+        </section>
+
+        <!-- BUG TRACKER -->
+        <section class="page" id="bugs">
+            <h1>🐛 Bug Tracker</h1>
+            <p class="subtitle">Record and manage your coding errors.</p>
+
+            <div class="content-card">
+                <h2>Report a New Bug</h2>
+
+                <form id="bugForm">
+                    <label for="bugTitle">Bug Title</label>
+                    <input id="bugTitle" type="text"
+                           placeholder="Enter bug title" required>
+
+                    <label for="bugDescription">Description</label>
+                    <textarea id="bugDescription"
+                              placeholder="Describe the problem..."
+                              required></textarea>
+
+                    <label for="bugPriority">Priority</label>
+                    <select id="bugPriority">
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                    </select>
+
+                    <button class="primary-btn" type="submit">
+                        Submit Bug
+                    </button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h2>All Bug Reports</h2>
+                <div id="bugList"></div>
+            </div>
+        </section>
+
+        <!-- CODE PLAYGROUND -->
+        <section class="page" id="playground">
+            <h1>💻 Code Playground</h1>
+            <p class="subtitle">Write HTML and preview your work.</p>
+
+            <div class="content-card">
+                <label for="codeEditor">HTML Editor</label>
+                <textarea id="codeEditor" class="code-editor"><h1>Hello Developer!</h1>
+<p>Welcome to Bug-Free Chainsaw.</p>
+<button>Start Coding</button></textarea>
+
+                <button class="primary-btn" id="runCode">
+                    ▶ Run Code
+                </button>
+            </div>
+
+            <div class="content-card">
+                <h2>Preview</h2>
+                <iframe id="preview" title="Code preview"></iframe>
+            </div>
+        </section>
+
+        <!-- LEARNING HUB -->
+        <section class="page" id="learning">
+            <h1>📚 Learning Hub</h1>
+            <p class="subtitle">Improve your programming knowledge.</p>
+
+            <div class="content-card">
+                <h2>HTML</h2>
+                <p>Learn how to structure web pages using HTML elements.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>CSS</h2>
+                <p>Learn how to style websites using colours, layouts and animations.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>JavaScript</h2>
+                <p>Learn how to make websites interactive.</p>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page" id="reports">
+            <h1>📊 Reports</h1>
+            <p class="subtitle">Your bug management summary.</p>
+
+            <div class="content-card">
+                <h2>Bug Statistics</h2>
+                <p>Total reported: <strong id="reportTotal">0</strong></p>
+                <p>Fixed: <strong id="reportFixed">0</strong></p>
+                <p>Still open: <strong id="reportOpen">0</strong></p>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+            <h1>⚙️ Settings</h1>
+            <p class="subtitle">Manage your application preferences.</p>
+
+            <div class="content-card">
+                <h2>Appearance</h2>
+                <p>Use the moon button in the top bar to switch themes.</p>
+                <button class="primary-btn" id="settingsTheme">
+                    Change Theme
+                </button>
+            </div>
+
+            <div class="content-card">
+                <h2>About this app</h2>
+                <p>Bug-Free Chainsaw helps developers track bugs,
+                   practise coding and improve their skills.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Bug-Free Chainsaw | Build Smart. Code Clean.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
